@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVM Model Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <h1>🗳️ EVM Model Simulation</h1>
+    </header>
+
+    <main>
+        <div id="admin-panel" class="screen active">
+            <h2>నామినేషన్ & అడ్మిన్ నిర్వహణ</h2>
+            
+            <div id="nomination-form">
+                <h3>అభ్యర్థిని జోడించు</h3>
+                <input type="text" id="cand-id" placeholder="ID (ఉదా: C001)">
+                <input type="text" id="cand-name" placeholder="పేరు">
+                <input type="text" id="cand-party" placeholder="పార్టీ పేరు">
+                <input type="text" id="cand-symbol" placeholder="సింబల్/ఫోటో (పేరు)">
+                <button onclick="addCandidate()">✅ అభ్యర్థిని జోడించు</button>
+            </div>
+            
+            <hr>
+            
+            <h3>ప్రస్తుత అభ్యర్థులు</h3>
+            <div id="candidate-list">
+                </div>
+            
+            <hr>
+            
+            <button class="next-button" onclick="showVotingScreen()">👉 NEXT (ఓటింగ్ స్క్రీన్)</button>
+        </div>
+
+        <div id="voting-panel" class="screen">
+            <h2>ఓటింగ్ యంత్రం</h2>
+            <div id="voting-candidates">
+                </div>
+            
+            <div id="blo-message" class="hidden">
+                <p>🚨 **BLO అనుమతి అవసరం:** రెండవ ఓటు వేయడానికి కింది కోడ్‌ను ఎంటర్ చేయండి.</p>
+                <input type="password" id="blo-code-input" placeholder="BLO కోడ్">
+                <button onclick="checkBLOAdmission()">అనుమతి ఇవ్వు</button>
+            </div>
+            
+            <div id="beep-sound" class="hidden">
+                <p class="beep-text">🔊 బీప్!</p>
+            </div>
+        </div>
+
+        <div id="results-panel" class="screen">
+            <h2>ఫలితాల సమర్పణ (Submit)</h2>
+            <p>ఫలితాలు చూడటానికి అడ్మిన్ పాస్వర్డ్ ఎంటర్ చేయండి.</p>
+            <input type="password" id="submit-password" placeholder="అడ్మిన్ పాస్వర్డ్">
+            <button onclick="submitResults()">క్లిక్ చేసి ఫలితాలు చూడు</button>
+            
+            <div id="results-display" class="hidden">
+                <h3>📊 తుది ఫలితాలు</h3>
+                <div id="party-results"></div>
+                <div id="candidate-results"></div>
+                <button onclick="resetSystem()">సిస్టమ్‌ను రీసెట్ చేయండి</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <button class="submit-button" onclick="showResultsPanel()">సమర్పించు (Submit)</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
